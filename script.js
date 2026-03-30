@@ -1085,7 +1085,7 @@ if (type === 'penerima') {
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
                     <!-- Foto Ketua -->
                     <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/ina.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Ina Ainun Nazma" 
+                        <img src="images/ina.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Ina Ainun Nazma" 
                              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
                     </div>
                     <!-- Identitas -->
@@ -1101,7 +1101,7 @@ if (type === 'penerima') {
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
                     <!-- Foto Ketua -->
                     <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/syifa.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Syifa Aulia Nurhaniyah" 
+                       <img src="images/ina.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Syifa Aulia Nurhaniyah" 
                              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
                     </div>
                     <!-- Identitas -->
@@ -1117,7 +1117,7 @@ if (type === 'penerima') {
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
                     <!-- Foto Ketua -->
                     <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/zaskia.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
+                        <img src="images/ina.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
                              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
                     </div>
                     <!-- Identitas -->
