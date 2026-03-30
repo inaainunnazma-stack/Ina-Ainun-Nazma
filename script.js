@@ -1026,13 +1026,10 @@ if (type === 'penerima') {
                     
                     <h3 style="margin-top:25px;">Tujuan Pembelajaran</h3>
                     <ol style="text-align:justify; padding-left:25px; line-height:1.7;">
-<li>Peserta didik mampu memahami pengertian zakat setelah menggunakan fitur-fitur yang terdapat pada website “Sultan Nyasar” tentang zakat dengan benar.</li>
-<li>Peserta didik mampu mengidentifikasi jenis-jenis zakat setelah menggunakan fitur-fitur yang terdapat pada website “Sultan Nyasar” tentang zakat dengan benar.</li>
-<li>Peserta didik mampu memahami syarat-syarat wajib zakat setelah menggunakan fitur-fitur yang terdapat pada website “Sultan Nyasar” tentang zakat dengan benar.</li>
-<li>Peserta didik mampu memahami dalil-dalil zakat setelah menggunakan fitur-fitur yang terdapat pada website “Sultan Nyasar” tentang zakat dengan benar.</li>
-<li>Peserta didik mampu memahami penerima zakat setelah menggunakan fitur-fitur yang terdapat pada website “Sultan Nyasar” tentang zakat dengan benar.</li>
-<li>Peserta didik mampu melakukan perhitungan zakat dengan menggunakan fitur kalkulator zakat yang terdapat pada website “Sultan Nyasar” dengan benar.</li>
-<li>Peserta didik mampu mensimulasikan cara sederhana menghitung zakat setelah bertanya mengenai suatu kasus melalui fitur Q&A yang terdapat pada website “Sultan Nyasar” dengan benar.</li></ol>
+<li>Murid-murid mampu memahami konsep zakat, termasuk pengertian, jenis, syarat wajib, dan dalil zakat melalui website “Sultan Nyasar” dengan benar.</li>
+<li>Murid-murid mampu mengidentifikasi golongan penerima zakat melalui fitur pada website “Sultan Nyasar” dengan benar.</li>
+<li>Murid-murid mampu menghitung zakat menggunakan fitur kalkulator zakat pada website “Sultan Nyasar” dengan benar.</li>
+<li>Murid-murid mampu menerapkan pemahaman tentang zakat dengan menjawab soal game dan mendiskusikan kasus melalui fitur Q&A pada website “Sultan Nyasar” dengan benar.</li></ol>
                     
                     <h3 style="margin-top:25px;">Cara Mengakses</h3>          
                     <p>1. Buka aplikasi melalui browser pada perangkat komputer atau laptop.<br>
