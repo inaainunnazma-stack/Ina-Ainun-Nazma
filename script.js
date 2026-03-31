@@ -1,11 +1,11 @@
 ﻿// ========== DATA CHAT ==========
 const chatData = [
-    { speaker: "sultan", text: "Kenapa ya… rasanya harta ini banyak, tapi hatiku malah nggak tenang…" },
+    { speaker: "sultan", text: "Kenapa ya… rasanya harta ini banyak, tapi hatiku malah tidak tenang…" },
     { speaker: "ai", text: "Halo, Sultan. Kamu terlihat bingung." },
     { speaker: "sultan", text: "Siapa kamu?!" },
-    { speaker: "ai", text: "Aku Asisten Belajar Zakat. Aku muncul saat seseorang punya harta… tapi belum yakin cara menjaganya agar tetap berkah." },
-    { speaker: "sultan", text: "Aku memang punya tabungan cukup banyak… Ayah bilang sudah waktunya zakat. Tapi aku takut salah. Takut kurang. Takut tidak sampai ke orang yang berhak…" },
-    { speaker: "ai", text: "Ketakutan itu tanda kamu peduli. Tapi jangan biarkan kamu menjadi… Sultan yang nyasar." },
+    { speaker: "ai", text: "Aku asisten belajar Zakat. Aku muncul saat seseorang punya harta, tapi belum tahu bagaimana cara menjaganya agar tetap berkah." },
+    { speaker: "sultan", text: "Aku memang punya tabungan cukup banyak… Ayah bilang sudah waktunya untuk zakat. Tapi aku takut salah. Takut kurang. Takut tidak sampai ke orang yang berhak." },
+    { speaker: "ai", text: "Ketakutan itu tanda kamu peduli. Tapi jangan biarkan kamu menjadi… Sultan yang nyasar!." },
     { speaker: "sultan", text: "Nyasar?" },
     { speaker: "ai", text: "Nyasar karena tidak tahu, apa itu zakat sebenarnya, apa dalilnya, hartamu masuk jenis zakat apa, sudah memenuhi syarat atau belum, siapa yang berhak menerimanya, dan berapa yang harus kamu keluarkan." },
     { speaker: "sultan", text: "Iya… aku memang belum tahu semua itu 😔" },
@@ -13,7 +13,7 @@ const chatData = [
     { speaker: "sultan", text: "Benarkah? Aku bisa belajar semuanya?" },
     { speaker: "ai", text: "Bukan hanya belajar. Kamu akan memahami, lalu menghitung sendiri zakatmu dengan tepat." },
     { speaker: "sultan", text: "Kalau begitu… aku siap. Aku tidak mau jadi Sultan Nyasar lagi." },
-    { speaker: "ai", text: "Baik. Mari kita mulai perjalanan menuju Sultan Berkah." }
+    { speaker: "ai", text: "Baiklah. Mari kita mulai perjalanan menuju Sultan Berkah." }
 ];
 
 // ========== VARIABEL ==========
