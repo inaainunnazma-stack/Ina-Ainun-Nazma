@@ -1080,50 +1080,50 @@ if (type === 'penerima') {
                 </div>
             </div>
             
-            <!-- KETUA KELOMPOK -->
+            <!-- INA -->
             <div style="background: linear-gradient(145deg, var(--putih), var(--abu-muda)); border-radius: 20px; padding: 25px; margin-bottom: 30px; border: 2px solid var(--emas);">
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
-                    <!-- Foto Ketua -->
-                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/ina.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Ina Ainun Nazma" 
-                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
+                    <!-- Foto Ina -->
+                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 10px 25px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
+                        <img src="assets/images/Ina.jpg.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍�</span>';">
                     </div>
                     <!-- Identitas -->
                     <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Ina Ainun Nazma</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2401344</p>
+                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Dr. Ani Nur Aeni, M.Pd</h4>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIP: 197608222005022002</p>
                     </div>
                 </div>
             </div>
             
-            <!-- ANGGOTA (2 KOLOM) -->
+            <!-- SYIFA -->
             <div style="background: linear-gradient(145deg, var(--putih), var(--abu-muda)); border-radius: 20px; padding: 25px; margin-bottom: 30px; border: 2px solid var(--emas);">
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
-                    <!-- Foto Ketua -->
-                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                       <img src="assets/images/syifa.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Syifa Aulia Nurhaniyah" 
-                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
+                    <!-- Foto Syifa -->
+                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 10px 25px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
+                        <img src="assets/images/Syifa.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Syifa Aulia Nurhaniyah" 
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍�</span>';">
                     </div>
                     <!-- Identitas -->
                     <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Syifa Aulia Nurhaniyah</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2409012</p>
+                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Dr. Ani Nur Aeni, M.Pd</h4>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIP: 197608222005022002</p>
                     </div>
                 </div>
             </div>
                 
-                <!-- ANGGOTA 2 -->
-                <div style="background: linear-gradient(145deg, var(--putih), var(--abu-muda)); border-radius: 20px; padding: 25px; margin-bottom: 30px; border: 2px solid var(--emas);">
+                <!-- ZASKIA -->
+            <div style="background: linear-gradient(145deg, var(--putih), var(--abu-muda)); border-radius: 20px; padding: 25px; margin-bottom: 30px; border: 2px solid var(--emas);">
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
-                    <!-- Foto Ketua -->
-                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/zaskia.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
-                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
+                    <!-- Foto Zaskia -->
+                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 10px 25px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
+                        <img src="assets/images/Zaskia.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍</span>';">
                     </div>
                     <!-- Identitas -->
                     <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Zaskia Aulia</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2408987</p>
+                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Dr. Ani Nur Aeni, M.Pd</h4>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIP: 197608222005022002</p>
                     </div>
                 </div>
             </div>
