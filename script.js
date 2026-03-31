@@ -1064,7 +1064,7 @@ if (type === 'penerima') {
         <div class="popup-section">
             <h3 style="color: var(--hijau-tua); text-align: center; margin-bottom: 30px;">Kenali Tim Pengembang</h3>
             
-            <!-- DOSEN PEMBIMBING -->
+            <!-- Dr. Ani Nur Aeni -->
             <div style="background: linear-gradient(145deg, var(--putih), var(--abu-muda)); border-radius: 20px; padding: 25px; margin-bottom: 30px; border: 2px solid var(--emas);">
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
                     <!-- Foto Dosen -->
@@ -1085,13 +1085,13 @@ if (type === 'penerima') {
                 <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
                     <!-- Foto Ina -->
                     <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 10px 25px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/Ina.jpg.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
+                        <img src="assets/images/Ina.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Ina Ainun Nazma" 
                              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍�</span>';">
                     </div>
                     <!-- Identitas -->
                     <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Dr. Ani Nur Aeni, M.Pd</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIP: 197608222005022002</p>
+                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Ina Ainun Nazma</h4>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2401344</p>
                     </div>
                 </div>
             </div>
@@ -1106,8 +1106,8 @@ if (type === 'penerima') {
                     </div>
                     <!-- Identitas -->
                     <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Dr. Ani Nur Aeni, M.Pd</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIP: 197608222005022002</p>
+                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Syifa Aulia Nurhaniyah</h4>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2401345</p>
                     </div>
                 </div>
             </div>
@@ -1122,8 +1122,8 @@ if (type === 'penerima') {
                     </div>
                     <!-- Identitas -->
                     <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Dr. Ani Nur Aeni, M.Pd</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIP: 197608222005022002</p>
+                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Zaskia Aulia</h4>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2401346</p>
                     </div>
                 </div>
             </div>
