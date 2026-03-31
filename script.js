@@ -954,7 +954,6 @@ if (type === 'penerima') {
                 </style>
                 
                 <div style="text-align: center; margin-top: 20px;">
-                    <button onclick="closePopup()" style="padding: 12px 24px; border: none; border-radius: 10px; background: var(--abu-tua); color: #333; cursor: pointer; font-weight: bold; transition: all 0.3s;">← Kembali ke Menu</button>
                 </div>
             `;
             break;
