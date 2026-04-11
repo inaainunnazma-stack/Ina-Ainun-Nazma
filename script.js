@@ -103,7 +103,7 @@ function shuffleArray(array) {
 function handleTFAnswer(userAnswer, correctAnswer) {
     const isCorrect = userAnswer === correctAnswer;
     const feedbackDiv = document.getElementById('tf-feedback');
-    
+
     if (isCorrect) {
         gameState.score += 10;
         feedbackDiv.innerHTML = '<p style="color: green;">🎉 Benar! +10 poin</p>';
@@ -111,23 +111,23 @@ function handleTFAnswer(userAnswer, correctAnswer) {
     } else {
         feedbackDiv.innerHTML = `<p style="color: red;">😊 Salah! Jawaban benar: ${correctAnswer ? 'Benar' : 'Salah'}</p>`;
     }
-    
+
     // Disable buttons
     const btnTrue = document.querySelector('.tf-btn.true');
     const btnFalse = document.querySelector('.tf-btn.false');
     if (btnTrue) btnTrue.disabled = true;
     if (btnFalse) btnFalse.disabled = true;
-    
+
     // Mark as answered
     gameState.answered[gameState.current] = true;
-    
+
     // Show next button after delay
     setTimeout(() => {
         const nextBtn = document.createElement('button');
         nextBtn.className = 'btn btn-primary';
         nextBtn.textContent = gameState.current + 1 < gameState.questions.length ? 'Selanjutnya ▶' : 'Selesai';
         nextBtn.onclick = () => gameNextQuestion();
-        
+
         const controls = document.querySelector('.tf-options') || document.getElementById('game-content');
         controls.appendChild(nextBtn);
     }, 1500);
@@ -141,26 +141,26 @@ function handleDragNext(question) {
         showFeedback("Yuk selesaikan semua item dulu! 😊", false);
         return;
     }
-    
+
     // Hitung skor
     const correctZone = document.getElementById('correct-zone');
     const correctItems = correctZone ? Array.from(correctZone.querySelectorAll('.drag-item')).map(el => el.getAttribute('data-item')) : [];
-    
+
     const correctCount = correctItems.filter(item => question.correctItems.includes(item)).length;
     const wrongCount = correctItems.filter(item => question.wrongItems.includes(item)).length;
-    
+
     if (wrongCount > 0) {
         showFeedback(`Ada item yang salah tempat! Coba perbaiki. 😊`, false);
         return;
     }
-    
+
     // Jika semua benar
     gameState.score += 20;
     showFeedback("MasyaAllah, hebat! 🎉", true);
-    
+
     // Mark as answered
     gameState.answered[gameState.current] = true;
-    
+
     setTimeout(() => {
         gameNextQuestion();
     }, 1500);
@@ -170,12 +170,12 @@ function handleDragNext(question) {
 function setupDragAndDrop(question) {
     const dragItems = document.querySelectorAll('.drag-item');
     const dropZones = document.querySelectorAll('.drop-zone');
-    
+
     dragItems.forEach(item => {
         item.addEventListener('dragstart', handleDragStart);
         item.addEventListener('dragend', handleDragEnd);
     });
-    
+
     dropZones.forEach(zone => {
         zone.addEventListener('dragover', handleDragOver);
         zone.addEventListener('dragleave', handleDragLeave);
@@ -197,13 +197,13 @@ function handleDrop(e) {
     this.classList.remove('drag-over');
     const itemText = e.dataTransfer.getData('text/plain');
     if (!draggedItem) return;
-    
+
     // Cari apakah item sudah dipindahkan sebelumnya
     if (draggedItem.parentElement !== document.getElementById('drag-items-container')) {
         showFeedback("Item sudah ditempatkan, tidak bisa dipindah lagi! 😊", false);
         return;
     }
-    
+
     // Pindahkan item ke drop zone
     const targetZone = this.querySelector('.dropped-items');
     const newItem = draggedItem.cloneNode(true);
@@ -211,11 +211,11 @@ function handleDrop(e) {
     newItem.classList.remove('dragging');
     targetZone.appendChild(newItem);
     draggedItem.remove();
-    
+
     // Cek apakah item sesuai kategori
     const category = this.getAttribute('data-category');
     const isCorrect = (category === 'correct' && question.correctItems.includes(itemText)) ||
-                      (category === 'wrong' && question.wrongItems.includes(itemText));
+        (category === 'wrong' && question.wrongItems.includes(itemText));
     if (!isCorrect) {
         showFeedback("Item ini tidak sesuai kategori! Coba seret ke tempat lain. 😊", false);
         // Kembalikan ke asal
@@ -266,12 +266,12 @@ function createConfetti() {
 function backToMainMenu() {
     // Sembunyikan game section
     const gameSection = document.getElementById('game-section');
-   
-    
+
+
     // Tampilkan main menu
     const mainMenu = document.getElementById('main-menu-section');
     if (mainMenu) mainMenu.style.display = 'block';
-    
+
     // Reset game state
     gameState = {
         mode: '',
@@ -288,40 +288,40 @@ function saveBiodata() {
     const nameInput = document.getElementById('biodata-name');
     const classInput = document.getElementById('biodata-class');
     const numberInput = document.getElementById('biodata-number');
-    
+
     if (!nameInput || !classInput || !numberInput) {
         console.error('Input biodata tidak ditemukan');
         return;
     }
-    
+
     const name = nameInput.value.trim();
     const kelas = classInput.value.trim();
     const number = numberInput.value.trim();
-    
+
     // Validasi
     if (!name || !kelas || !number) {
         alert('⚠️ Mohon isi semua data biodata (Nama, Kelas, Nomor Absen)');
         return;
     }
-    
+
     // Simpan ke localStorage
     localStorage.setItem('sultanBiodata', JSON.stringify({ name, kelas, number }));
-    
+
     // Perbarui greeting message
     updateGreetingMessage(name);
-    
+
     // Update header dengan nama dan skor
     updateHeaderDisplay(name);
-    
+
     // Tutup modal biodata
     closeBiodataModal();
-    
+
     // Tampilkan main menu
     const mainMenu = document.getElementById('main-menu-section');
     if (mainMenu) {
         mainMenu.style.display = 'block';
     }
-    
+
     console.log('✅ Biodata disimpan:', { name, kelas, number });
 }
 
@@ -335,13 +335,13 @@ function closeBiodataModal() {
 function updateGreetingMessage(name = null) {
     const greetingElement = document.getElementById('greeting-message');
     if (!greetingElement) return;
-    
+
     if (!name) {
         // Coba ambil dari localStorage
         const biodata = JSON.parse(localStorage.getItem('sultanBiodata') || '{}');
         name = biodata.name;
     }
-    
+
     if (name) {
         greetingElement.textContent = `"Halo, ${name}! Aku Sultan. Ayo belajar zakat bersama!"`;
     } else {
@@ -353,15 +353,15 @@ function updateGreetingMessage(name = null) {
 function updateHeaderDisplay(name = null) {
     const headerElement = document.querySelector('.app-header .header-center');
     if (!headerElement) return;
-    
+
     if (!name) {
         const biodata = JSON.parse(localStorage.getItem('sultanBiodata') || '{}');
         name = biodata.name;
     }
-    
+
     // Load global score
     globalScore = parseInt(localStorage.getItem('sultanGlobalScore') || '0');
-    
+
     if (name) {
         headerElement.innerHTML = `
             <h1 class="app-title">SULTAN NYASAR</h1>
@@ -391,16 +391,16 @@ function resetAllData() {
         localStorage.removeItem('sultanBiodata');
         localStorage.removeItem('sultanGlobalScore');
         globalScore = 0;
-        
+
         // Reset greeting message
         updateGreetingMessage();
-        
+
         // Reset header
         updateHeaderDisplay();
-        
+
         // Show biodata popup again
         showBiodataPopup();
-        
+
         alert('✅ Semua data telah dihapus. Sistem kembali ke kondisi awal.');
     }
 }
@@ -421,14 +421,14 @@ function openMaterifrom(type) {
 function addMessage(speaker, text) {
     const chatMessages = document.getElementById('chat-messages');
     if (!chatMessages) return;
-    
+
     const messageDiv = document.createElement('div');
     messageDiv.className = `chat-message ${speaker}`;
-    
+
     const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ':' + 
-                    now.getMinutes().toString().padStart(2, '0');
-    
+    const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+        now.getMinutes().toString().padStart(2, '0');
+
     messageDiv.innerHTML = `
         <div class="message-avatar">${speaker === 'sultan' ? '👳‍♂️' : '🤖'}</div>
         <div class="message-bubble">
@@ -436,24 +436,24 @@ function addMessage(speaker, text) {
             <div class="message-time">${timeStr}</div>
         </div>
     `;
-    
+
     chatMessages.appendChild(messageDiv);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 function nextChat() {
     console.log('Tombol diklik! Index:', chatIndex);
-    
+
     if (chatIndex < chatData.length) {
         addMessage(chatData[chatIndex].speaker, chatData[chatIndex].text);
         chatIndex++;
-        
+
         const progressBar = document.getElementById('chat-progress-bar');
         if (progressBar) {
             const progress = (chatIndex / chatData.length) * 100;
             progressBar.style.width = progress + '%';
         }
-        
+
         if (chatIndex === chatData.length) {
             const nextBtn = document.getElementById('next-chat-btn');
             if (nextBtn) {
@@ -469,44 +469,44 @@ function nextChat() {
 // ========== 4. FUNGSI TRANSISI ==========
 function startTransition() {
     document.getElementById('opening-section').style.opacity = '0';
-    
+
     setTimeout(() => {
         document.getElementById('opening-section').style.display = 'none';
         document.getElementById('transition-section').style.display = 'flex';
-        
+
         const title = document.getElementById('transition-title');
         const subtitle = document.getElementById('transition-subtitle');
-        
-        setTimeout(() => { 
-            title.innerText = 'Perjalanan Menuju'; 
-            subtitle.innerText = 'Pemahaman Zakat'; 
+
+        setTimeout(() => {
+            title.innerText = 'Perjalanan Menuju';
+            subtitle.innerText = 'Pemahaman Zakat';
         }, 200);
-        
-        setTimeout(() => { 
-    title.innerText = 'Sultan Berkah'; 
-    subtitle.innerHTML = `
+
+        setTimeout(() => {
+            title.innerText = 'Sultan Berkah';
+            subtitle.innerHTML = `
         <div style="text-align: center;">
             <span style="font-size: 32px; font-weight; color: #ffffff; display: block; text-shadow: 0 0 5px #242320, 0 0 10px #ffffff, 0 0 15px #ffffff;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
             <span style="font-size: 18px; display: block; margin-top: 8px;">Dimulai...</span>
         </div>
     `;
-}, 1200);
-        
-        setTimeout(() => { 
-            title.innerText = 'Mari Belajar'; 
-            subtitle.innerText = 'Bersama Sultan'; 
+        }, 1200);
+
+        setTimeout(() => {
+            title.innerText = 'Mari Belajar';
+            subtitle.innerText = 'Bersama Sultan';
         }, 2200);
-        
+
         setTimeout(() => {
             document.getElementById('transition-section').style.display = 'none';
             document.getElementById('main-menu-section').style.display = 'block';
             setTimeout(() => {
-    document.getElementById('transition-section').style.display = 'none';
-    document.getElementById('main-menu-section').style.display = 'block';
-    if (typeof playBacksound === 'function') playBacksound();
-    showBiodataPopup(); // <-- ini harus ada
-}, 3500);
-            
+                document.getElementById('transition-section').style.display = 'none';
+                document.getElementById('main-menu-section').style.display = 'block';
+                if (typeof playBacksound === 'function') playBacksound();
+                showBiodataPopup(); // <-- ini harus ada
+            }, 3500);
+
             // ===== BACKSOUND MULAI DI SINI =====
             if (typeof playBacksound === 'function') {
                 playBacksound();
@@ -577,7 +577,7 @@ function showPopup(type) {
         popupContainer.style.zIndex = '3001';
     }
 
-    switch(type) {
+    switch (type) {
         case 'apaitu':
             title = '📚 APA ITU ZAKAT?';
             content = `
@@ -598,10 +598,10 @@ function showPopup(type) {
                 </div>
             `;
             break;
-            
+
         case 'dalil':
-    title = '📖 DALIL AL-QUR\'AN & HADIS';
-    content = `
+            title = '📖 DALIL AL-QUR\'AN & HADIS';
+            content = `
         <div class="popup-section">
             <h3>Dalil Al-Qur'an</h3>
 
@@ -692,8 +692,8 @@ function showPopup(type) {
             </div>
         </div>
     `;
-    break;
-            
+            break;
+
         case 'syarat':
             title = '✅ SYARAT WAJIB ZAKAT';
             content = `
@@ -721,7 +721,7 @@ function showPopup(type) {
                 </div>
             `;
             break;
-            
+
         case 'jenis':
             title = '💰 JENIS-JENIS ZAKAT';
             content = `
@@ -781,10 +781,10 @@ Zakat rikaz dikeluarkan langsung ketika harta tersebut ditemukan tanpa syarat ni
                 </div>
             `;
             break;
-            
-     case 'penerima':
-    title = '🤲 PENERIMA ZAKAT (8 ASNAF)';
-    content = `
+
+        case 'penerima':
+            title = '🤲 PENERIMA ZAKAT (8 ASNAF)';
+            content = `
         <div class="popup-section">
             <!-- AYAT AT-TAUBAH: 60 DENGAN TOMBOL PLAY -->
             <div style="background: var(--abu-muda); padding: 20px; border-radius: 15px; margin-bottom: 30px; position: relative;">
@@ -844,64 +844,64 @@ Zakat rikaz dikeluarkan langsung ketika harta tersebut ditemukan tanpa syarat ni
             </div>
         </div>
     `;
-    break;
-    // ... (kode showPopup yang sudah ada) ...
+            break;
+            // ... (kode showPopup yang sudah ada) ...
 
-// Setelah menampilkan popup, tunggu DOM siap lalu pasang listener audio untuk menu penerima
-if (type === 'penerima') {
-    setTimeout(() => {
-        const audio = document.getElementById('lagu-penerima-zakat');
-        if (audio) {
-            // Hapus listener lama (jika ada) agar tidak dobel
-            audio.removeEventListener('play', handleLaguPlay);
-            audio.removeEventListener('pause', handleLaguPause);
-            audio.removeEventListener('ended', handleLaguEnded);
-            
-            // Definisikan handler
-            function handleLaguPlay() {
-                if (backsound && isBacksoundPlaying) {
-                    backsound.pause();
-                    isBacksoundPlaying = false;
-                    backsoundPausedByLagu = true;
-                    console.log('⏸️ Backsound di-pause karena lagu diputar');
-                }
+            // Setelah menampilkan popup, tunggu DOM siap lalu pasang listener audio untuk menu penerima
+            if (type === 'penerima') {
+                setTimeout(() => {
+                    const audio = document.getElementById('lagu-penerima-zakat');
+                    if (audio) {
+                        // Hapus listener lama (jika ada) agar tidak dobel
+                        audio.removeEventListener('play', handleLaguPlay);
+                        audio.removeEventListener('pause', handleLaguPause);
+                        audio.removeEventListener('ended', handleLaguEnded);
+
+                        // Definisikan handler
+                        function handleLaguPlay() {
+                            if (backsound && isBacksoundPlaying) {
+                                backsound.pause();
+                                isBacksoundPlaying = false;
+                                backsoundPausedByLagu = true;
+                                console.log('⏸️ Backsound di-pause karena lagu diputar');
+                            }
+                        }
+
+                        function handleLaguPause() {
+                            if (backsound && backsoundPausedByLagu) {
+                                backsound.play()
+                                    .then(() => {
+                                        isBacksoundPlaying = true;
+                                        backsoundPausedByLagu = false;
+                                        console.log('▶️ Backsound dilanjutkan setelah lagu dijeda');
+                                    })
+                                    .catch(e => console.log('Gagal resume backsound:', e));
+                            }
+                        }
+
+                        function handleLaguEnded() {
+                            if (backsound && backsoundPausedByLagu) {
+                                backsound.play()
+                                    .then(() => {
+                                        isBacksoundPlaying = true;
+                                        backsoundPausedByLagu = false;
+                                        console.log('▶️ Backsound dilanjutkan setelah lagu selesai');
+                                    })
+                                    .catch(e => console.log('Gagal resume backsound:', e));
+                            }
+                        }
+
+                        audio.addEventListener('play', handleLaguPlay);
+                        audio.addEventListener('pause', handleLaguPause);
+                        audio.addEventListener('ended', handleLaguEnded);
+
+                        console.log('✅ Listener audio untuk lagu penerima zakat siap');
+                    } else {
+                        console.log('❌ Elemen audio lagu-penerima-zakat tidak ditemukan');
+                    }
+                }, 300); // Beri sedikit waktu agar DOM popup terbentuk
             }
-            
-            function handleLaguPause() {
-                if (backsound && backsoundPausedByLagu) {
-                    backsound.play()
-                        .then(() => {
-                            isBacksoundPlaying = true;
-                            backsoundPausedByLagu = false;
-                            console.log('▶️ Backsound dilanjutkan setelah lagu dijeda');
-                        })
-                        .catch(e => console.log('Gagal resume backsound:', e));
-                }
-            }
-            
-            function handleLaguEnded() {
-                if (backsound && backsoundPausedByLagu) {
-                    backsound.play()
-                        .then(() => {
-                            isBacksoundPlaying = true;
-                            backsoundPausedByLagu = false;
-                            console.log('▶️ Backsound dilanjutkan setelah lagu selesai');
-                        })
-                        .catch(e => console.log('Gagal resume backsound:', e));
-                }
-            }
-            
-            audio.addEventListener('play', handleLaguPlay);
-            audio.addEventListener('pause', handleLaguPause);
-            audio.addEventListener('ended', handleLaguEnded);
-            
-            console.log('✅ Listener audio untuk lagu penerima zakat siap');
-        } else {
-            console.log('❌ Elemen audio lagu-penerima-zakat tidak ditemukan');
-        }
-    }, 300); // Beri sedikit waktu agar DOM popup terbentuk
-}
-            
+
         case 'materi':
             title = '🗺️ JELAJAHI MATERI ZAKAT';
             content = `
@@ -957,10 +957,10 @@ if (type === 'penerima') {
                 </div>
             `;
             break;
-            
+
         case 'kalkulator':
-    title = '🧮 KALKULATOR ZAKAT';
-    content = `
+            title = '🧮 KALKULATOR ZAKAT';
+            content = `
         <div class="popup-section">
             <p style="text-align: center; margin-bottom: 20px;">Pilih jenis zakat yang ingin dihitung:</p>
             
@@ -1014,8 +1014,8 @@ if (type === 'penerima') {
             </div>
         </div>
     `;
-    break;
-            
+            break;
+
         case 'panduan':
             title = '📋 PANDUAN PENGGUNAAN';
             content = `
@@ -1051,15 +1051,15 @@ if (type === 'penerima') {
                 </div>
             `;
             break;
-            
+
         case 'game':
             // Prioritaskan alur game yang terpusat melalui openGameMenu agar flow konsisten.
             openGameMenu();
             return; // Jangan lanjut render default popup game jadul
 
         case 'tim':
-    title = '🪄 TIM PENGEMBANG';
-    content = `
+            title = '🪄 TIM PENGEMBANG';
+            content = `
         <div class="popup-section">
             <h3 style="color: var(--hijau-tua); text-align: center; margin-bottom: 30px;">Kenali Tim Pengembang</h3>
             
@@ -1127,21 +1127,6 @@ if (type === 'penerima') {
                 </div>
             </div>
                 
-                <!-- ZASKIA -->
-                <div style="background: linear-gradient(145deg, var(--putih), var(--abu-muda)); border-radius: 20px; padding: 25px; margin-bottom: 30px; border: 2px solid var(--emas);">
-                <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
-                    <!-- Foto Ketua -->
-                    <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid var(--emas); box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/images/Zaskia.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="Zaskia Aulia" 
-                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size: 60px;\'>👩‍🎓</span>';">
-                    </div>
-                    <!-- Identitas -->
-                    <div style="flex: 1;">
-                        <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Zaskia Aulia</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2408987</p>
-                    </div>
-                </div>
-            </div>
             
             <!-- FOOTER -->
             <div style="margin-top: 30px; padding: 20px; background: var(--abu-muda); border-radius: 15px; text-align: center;">
@@ -1152,11 +1137,11 @@ if (type === 'penerima') {
             </div>
         </div>
     `;
-    break;
-            
+            break;
+
         case 'qa':
-    title = '👳🏻 AMILIN ZAKAT - ASISTEN PINTAR';  // <-- GANTI INI
-    content = `
+            title = '👳🏻 AMILIN ZAKAT - ASISTEN PINTAR';  // <-- GANTI INI
+            content = `
         <div class="popup-section" style="padding: 0; overflow: hidden;">
             <!-- HEADER AMILIN -->
             <div style="background: linear-gradient(145deg, var(--hijau-tua), var(--biru-tua)); padding: 25px; text-align: center; border-bottom: 3px solid var(--emas);">
@@ -1226,94 +1211,94 @@ if (type === 'penerima') {
             </style>
         </div>
     `;
-    break;
+            break;
     }
     // Di dalam fungsi showPopup, bagian case 'qa'
-// Setelah konten HTML, tambahkan ini:
+    // Setelah konten HTML, tambahkan ini:
 
-// Pastikan element sudah ada di DOM
-setTimeout(() => {
-    console.log('⏳ Memasang event listener Amilin...');
-    
-    const kirimBtn = document.getElementById('btn-kirim-ai');
-    const inputField = document.getElementById('ai-pertanyaan');
-    
-    console.log('🔍 Tombol:', kirimBtn);
-    console.log('🔍 Input:', inputField);
-    
-    if (kirimBtn) {
-        // Hapus semua event listener lama
-        kirimBtn.onclick = null;
-        
-        // Pasang event listener baru
-        kirimBtn.onclick = function(e) {
-            e.preventDefault();
-            console.log('👆 Tombol diklik!');
-            kirimPertanyaan();
-            return false;
-        };
-        
-        console.log('✅ Event listener tombol terpasang');
-    }
-    
-    if (inputField) {
-        inputField.onkeypress = function(e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                console.log('⌨️ Enter ditekan!');
-                kirimPertanyaan();
-            }
-        };
-        console.log('✅ Event listener Enter terpasang');
-    }
-    
-    // Pasang event listener untuk pertanyaan populer
-    const fitrahBtn = document.getElementById('q-fitrah');
-    if (fitrahBtn) {
-        fitrahBtn.onclick = () => tanyaAmilin('cara hitung zakat fitrah');
-    }
-    
-    const emasBtn = document.getElementById('q-emas');
-    if (emasBtn) {
-        emasBtn.onclick = () => tanyaAmilin('nisab emas berapa gram');
-    }
-    
-    const maalBtn = document.getElementById('q-maal');
-    if (maalBtn) {
-        maalBtn.onclick = () => tanyaAmilin('zakat maal');
-    }
-    
-    const syaratBtn = document.getElementById('q-syarat');
-    if (syaratBtn) {
-        syaratBtn.onclick = () => tanyaAmilin('syarat wajib zakat');
-    }
-    
-    const rikazBtn = document.getElementById('q-rikaz');
-    if (rikazBtn) {
-        rikazBtn.onclick = () => tanyaAmilin('cara zakat rikaz');
-    }
-    
-    const ternakBtn = document.getElementById('q-ternak');
-    if (ternakBtn) {
-        ternakBtn.onclick = () => tanyaAmilin('cara zakat ternak');
-    }
-    
-    const pertanianBtn = document.getElementById('q-pertanian');
-    if (pertanianBtn) {
-        pertanianBtn.onclick = () => tanyaAmilin('cara zakat pertanian');
-    }
-    
-    const perniagaanBtn = document.getElementById('q-perniagaan');
-    if (perniagaanBtn) {
-        perniagaanBtn.onclick = () => tanyaAmilin('cara zakat perniagaan');
-    }
-    
-    // Tampilkan pesan sambutan
+    // Pastikan element sudah ada di DOM
     setTimeout(() => {
-        tampilkanPesanAmilin('Halo! Aku Amilin, Asisten Zakat. Ada yang bisa saya bantu? 👋');
-    }, 500);
-    
-}, 300);
+        console.log('⏳ Memasang event listener Amilin...');
+
+        const kirimBtn = document.getElementById('btn-kirim-ai');
+        const inputField = document.getElementById('ai-pertanyaan');
+
+        console.log('🔍 Tombol:', kirimBtn);
+        console.log('🔍 Input:', inputField);
+
+        if (kirimBtn) {
+            // Hapus semua event listener lama
+            kirimBtn.onclick = null;
+
+            // Pasang event listener baru
+            kirimBtn.onclick = function (e) {
+                e.preventDefault();
+                console.log('👆 Tombol diklik!');
+                kirimPertanyaan();
+                return false;
+            };
+
+            console.log('✅ Event listener tombol terpasang');
+        }
+
+        if (inputField) {
+            inputField.onkeypress = function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    console.log('⌨️ Enter ditekan!');
+                    kirimPertanyaan();
+                }
+            };
+            console.log('✅ Event listener Enter terpasang');
+        }
+
+        // Pasang event listener untuk pertanyaan populer
+        const fitrahBtn = document.getElementById('q-fitrah');
+        if (fitrahBtn) {
+            fitrahBtn.onclick = () => tanyaAmilin('cara hitung zakat fitrah');
+        }
+
+        const emasBtn = document.getElementById('q-emas');
+        if (emasBtn) {
+            emasBtn.onclick = () => tanyaAmilin('nisab emas berapa gram');
+        }
+
+        const maalBtn = document.getElementById('q-maal');
+        if (maalBtn) {
+            maalBtn.onclick = () => tanyaAmilin('zakat maal');
+        }
+
+        const syaratBtn = document.getElementById('q-syarat');
+        if (syaratBtn) {
+            syaratBtn.onclick = () => tanyaAmilin('syarat wajib zakat');
+        }
+
+        const rikazBtn = document.getElementById('q-rikaz');
+        if (rikazBtn) {
+            rikazBtn.onclick = () => tanyaAmilin('cara zakat rikaz');
+        }
+
+        const ternakBtn = document.getElementById('q-ternak');
+        if (ternakBtn) {
+            ternakBtn.onclick = () => tanyaAmilin('cara zakat ternak');
+        }
+
+        const pertanianBtn = document.getElementById('q-pertanian');
+        if (pertanianBtn) {
+            pertanianBtn.onclick = () => tanyaAmilin('cara zakat pertanian');
+        }
+
+        const perniagaanBtn = document.getElementById('q-perniagaan');
+        if (perniagaanBtn) {
+            perniagaanBtn.onclick = () => tanyaAmilin('cara zakat perniagaan');
+        }
+
+        // Tampilkan pesan sambutan
+        setTimeout(() => {
+            tampilkanPesanAmilin('Halo! Aku Amilin, Asisten Zakat. Ada yang bisa saya bantu? 👋');
+        }, 500);
+
+    }, 300);
     const popupTitle = document.getElementById('popup-title');
     const popupContent = document.getElementById('popup-content');
 
@@ -1335,47 +1320,47 @@ setTimeout(() => {
         setTimeout(() => {
             const audio = document.getElementById('lagu-penerima-zakat');
             if (audio) {
-            console.log('✅ Audio lagu penerima zakat ditemukan');
-            
-            // Fungsi untuk mematikan backsound
-            audio.addEventListener('play', function() {
-                if (backsound && !backsound.paused) {
-                    backsound.pause();
-                    isBacksoundPlaying = false;
-                    backsoundPausedByLagu = true;
-                    console.log('⏸️ Backsound di-pause oleh lagu');
-                }
-            });
-            
-            // Fungsi untuk menghidupkan backsound kembali saat dijeda atau selesai
-            audio.addEventListener('pause', function() {
-                if (backsound && backsoundPausedByLagu) {
-                    backsound.play()
-                        .then(() => {
-                            isBacksoundPlaying = true;
-                            backsoundPausedByLagu = false;
-                            console.log('▶️ Backsound dilanjutkan (jeda)');
-                        })
-                        .catch(e => console.log('Gagal resume backsound:', e));
-                }
-            });
-            
-            audio.addEventListener('ended', function() {
-                if (backsound && backsoundPausedByLagu) {
-                    backsound.play()
-                        .then(() => {
-                            isBacksoundPlaying = true;
-                            backsoundPausedByLagu = false;
-                            console.log('▶️ Backsound dilanjutkan (selesai)');
-                        })
-                        .catch(e => console.log('Gagal resume backsound:', e));
-                }
-            });
-        } else {
-            console.log('❌ Elemen audio lagu-penerima-zakat tidak ditemukan');
-        }
-    }, 300);
-}
+                console.log('✅ Audio lagu penerima zakat ditemukan');
+
+                // Fungsi untuk mematikan backsound
+                audio.addEventListener('play', function () {
+                    if (backsound && !backsound.paused) {
+                        backsound.pause();
+                        isBacksoundPlaying = false;
+                        backsoundPausedByLagu = true;
+                        console.log('⏸️ Backsound di-pause oleh lagu');
+                    }
+                });
+
+                // Fungsi untuk menghidupkan backsound kembali saat dijeda atau selesai
+                audio.addEventListener('pause', function () {
+                    if (backsound && backsoundPausedByLagu) {
+                        backsound.play()
+                            .then(() => {
+                                isBacksoundPlaying = true;
+                                backsoundPausedByLagu = false;
+                                console.log('▶️ Backsound dilanjutkan (jeda)');
+                            })
+                            .catch(e => console.log('Gagal resume backsound:', e));
+                    }
+                });
+
+                audio.addEventListener('ended', function () {
+                    if (backsound && backsoundPausedByLagu) {
+                        backsound.play()
+                            .then(() => {
+                                isBacksoundPlaying = true;
+                                backsoundPausedByLagu = false;
+                                console.log('▶️ Backsound dilanjutkan (selesai)');
+                            })
+                            .catch(e => console.log('Gagal resume backsound:', e));
+                    }
+                });
+            } else {
+                console.log('❌ Elemen audio lagu-penerima-zakat tidak ditemukan');
+            }
+        }, 300);
+    }
     if (popupOverlay) {
         popupOverlay.style.display = 'block';
         popupOverlay.style.visibility = 'visible';
@@ -1450,24 +1435,24 @@ let currentAyatAudio = null;
 // Fungsi untuk memutar audio ayat dan pause backsound
 function playAyatDenganBacksound(namaFile) {
     console.log('Memutar ayat:', namaFile);
-    
+
     // Cek apakah ada audio sebelumnya, hentikan
     if (currentAyatAudio) {
         currentAyatAudio.pause();
         currentAyatAudio.currentTime = 0;
     }
-    
+
     try {
         // Buat audio baru
         currentAyatAudio = new Audio(`assets/audio/${namaFile}.mp3`);
         currentAyatAudio.volume = 0.8;
-        
+
         // PAUSE BACKSOUND jika sedang playing
         if (isBacksoundPlaying && backsound) {
             backsound.pause();
             console.log('⏸️ Backsound di-pause');
         }
-        
+
         // Putar audio ayat
         currentAyatAudio.play()
             .then(() => {
@@ -1477,21 +1462,21 @@ function playAyatDenganBacksound(namaFile) {
                 console.error('❌ Gagal memutar audio ayat:', error);
                 alert('Audio tidak dapat diputar. Pastikan file audio tersedia.');
             });
-        
+
         // Saat audio selesai, RESUME BACKSOUND
-        currentAyatAudio.onended = function() {
+        currentAyatAudio.onended = function () {
             console.log('✅ Audio ayat selesai');
-            
+
             // Resume backsound jika sebelumnya playing
             if (isBacksoundPlaying && backsound) {
                 backsound.play()
                     .then(() => console.log('▶️ Backsound dilanjutkan'))
                     .catch(e => console.log('Backsound error:', e));
             }
-            
+
             currentAyatAudio = null;
         };
-        
+
     } catch (error) {
         console.error('❌ Error:', error);
         alert('File audio tidak ditemukan!');
@@ -1529,13 +1514,13 @@ function onMenuClick(index) {
 function showGameSubmenu() {
     const popup = document.getElementById('game-submenu-popup');
     if (popup) popup.style.display = 'block';
-    
+
     // Attach event listeners ke game-submenu-node items
     const submenuNodes = document.querySelectorAll('.game-submenu-node');
     submenuNodes.forEach(node => {
         node.addEventListener('click', gameSubmenuHandler);
     });
-    
+
     // Putar game music
     playGameMusic();
 }
@@ -1631,11 +1616,11 @@ function gameSubmenuHandler(e) {
     // Cegah event bubbling
     e.stopPropagation();
     e.preventDefault();
-    
+
     // Gunakan e.currentTarget untuk memastikan kita dapat elemen yang diklik
     const gameType = e.currentTarget.getAttribute('data-game');
     console.log('gameSubmenuHandler dipanggil, gameType:', gameType);
-    
+
     if (gameType) {
         selectGameModeFromPopup(gameType);
     } else {
@@ -1701,16 +1686,16 @@ function showDragDropQuestion() {
     const q = dragQuestions[currentDragQuestion];
     const container = document.getElementById('popup-content');
     const title = document.getElementById('popup-title');
-    title.innerText = `Game Drag and Drop - Soal ${currentDragQuestion+1} dari ${dragQuestions.length}`;
-    
+    title.innerText = `Game Drag and Drop - Soal ${currentDragQuestion + 1} dari ${dragQuestions.length}`;
+
     // Gabungkan semua item (correct + wrong) lalu acak
     let allItems = [...q.correctItems, ...q.wrongItems];
     allItems = shuffleArray(allItems);
-    
+
     // Buat HTML
     let html = `
         <div class="drag-game-container">
-            <div class="score-board">Skor: ${dragScore} / ${(currentDragQuestion)*20}</div>
+            <div class="score-board">Skor: ${dragScore} / ${(currentDragQuestion) * 20}</div>
             <div class="drag-question">
                 <h3>Seret pernyataan ke kategori yang benar!</h3>
             </div>
@@ -1734,7 +1719,7 @@ function showDragDropQuestion() {
             </div>
         </div>
     `;
-    
+
     document.getElementById('popup-content').innerHTML = html;
     const overlay = document.getElementById('popup-overlay');
     overlay.classList.add('game-overlay');
@@ -1742,10 +1727,10 @@ function showDragDropQuestion() {
     const popupContainer = document.getElementById('popup-container');
     popupContainer.classList.add('game-popup');
     popupContainer.style.display = 'block';
-    
+
     // Setup drag and drop
     setupDragAndDrop(q);
-    
+
     // Tombol navigasi
     const nextBtn = document.getElementById('next-drag');
     if (nextBtn) {
@@ -1778,7 +1763,7 @@ function showDragDropQuestion() {
             }
         };
     }
-    
+
     const prevBtn = document.getElementById('prev-drag');
     if (prevBtn) {
         prevBtn.onclick = () => {
@@ -1793,12 +1778,12 @@ function showDragDropQuestion() {
 function setupDragAndDrop(question) {
     const dragItems = document.querySelectorAll('.drag-item');
     const dropZones = document.querySelectorAll('.drop-zone');
-    
+
     dragItems.forEach(item => {
         item.addEventListener('dragstart', handleDragStart);
         item.addEventListener('dragend', handleDragEnd);
     });
-    
+
     dropZones.forEach(zone => {
         zone.addEventListener('dragover', handleDragOver);
         zone.addEventListener('dragleave', handleDragLeave);
@@ -1832,14 +1817,14 @@ function handleDrop(e) {
     this.classList.remove('drag-over');
     const itemText = e.dataTransfer.getData('text/plain');
     if (!draggedItem) return;
-    
+
     // Cari apakah item sudah dipindahkan sebelumnya
     if (draggedItem.parentElement !== document.getElementById('drag-items-container')) {
         // Item sudah berada di drop zone, tidak boleh dipindah lagi
         showFeedback("Item sudah ditempatkan, tidak bisa dipindah lagi! 😊", false);
         return;
     }
-    
+
     // Pindahkan item ke drop zone
     const targetZone = this.querySelector('.dropped-items');
     const newItem = draggedItem.cloneNode(true);
@@ -1847,11 +1832,11 @@ function handleDrop(e) {
     newItem.classList.remove('dragging');
     targetZone.appendChild(newItem);
     draggedItem.remove();
-    
+
     // Cek apakah item sesuai kategori
     const category = this.getAttribute('data-category');
     const isCorrect = (category === 'correct' && question.correctItems.includes(itemText)) ||
-                      (category === 'wrong' && question.wrongItems.includes(itemText));
+        (category === 'wrong' && question.wrongItems.includes(itemText));
     if (!isCorrect) {
         showFeedback("Item ini tidak sesuai kategori! Coba seret ke tempat lain. 😊", false);
         // Kembalikan ke asal
@@ -1903,7 +1888,7 @@ function createConfetti() {
 function showDragDropResult() {
     // Tambahkan skor ke global score
     updateGlobalScore(dragScore);
-    
+
     const resultMessage = dragScore >= 80 ? "🕌 Sultan Dermawan" : dragScore >= 60 ? "📘 Paham Zakat" : "🔁 Yuk belajar lagi!";
     const html = `
         <div class="drag-game-container" style="text-align:center;">
@@ -1930,11 +1915,11 @@ function showTrueFalseQuestion() {
     const q = trueFalseGame.questions[trueFalseGame.currentQuestion];
     const popupContent = document.getElementById('popup-content');
     const title = document.getElementById('popup-title');
-    title.innerText = `Game True or False - Soal ${trueFalseGame.currentQuestion+1} dari ${trueFalseGame.questions.length}`;
-    
+    title.innerText = `Game True or False - Soal ${trueFalseGame.currentQuestion + 1} dari ${trueFalseGame.questions.length}`;
+
     let html = `
         <div class="truefalse-game">
-            <div class="score-board">Skor: ${trueFalseGame.score} / ${(trueFalseGame.currentQuestion)*10}</div>
+            <div class="score-board">Skor: ${trueFalseGame.score} / ${(trueFalseGame.currentQuestion) * 10}</div>
             <div class="tf-timer" id="tf-timer">⏱️ 10 detik</div>
             <div class="tf-question">
                 <p>${q.text}</p>
@@ -1949,7 +1934,7 @@ function showTrueFalseQuestion() {
             </div>
         </div>
     `;
-    
+
     document.getElementById('popup-content').innerHTML = html;
     const overlay = document.getElementById('popup-overlay');
     overlay.classList.add('game-overlay');
@@ -1963,7 +1948,7 @@ function showTrueFalseQuestion() {
     const nextBtn = document.getElementById('next-tf');
     const btnTrue = document.getElementById('btn-true');
     const btnFalse = document.getElementById('btn-false');
-    
+
     function updateTimer() {
         if (trueFalseGame.answered) return;
         timerEl.innerText = `⏱️ ${trueFalseGame.timeLeft} detik`;
@@ -1973,29 +1958,29 @@ function showTrueFalseQuestion() {
         }
         trueFalseGame.timeLeft--;
     }
-    
+
     trueFalseGame.timer = setInterval(updateTimer, 1000);
-    
+
     // Event listener tombol Benar/Salah
     function handleButtonClick(userAnswer) {
         if (trueFalseGame.answered) return; // Prevent re-answering
         handleAnswer(userAnswer, true);
     }
-    
+
     btnTrue.addEventListener('click', () => handleButtonClick(true));
     btnFalse.addEventListener('click', () => handleButtonClick(false));
-    
+
     function handleAnswer(userAnswer, isUserAction) {
         if (trueFalseGame.answered) return;
         trueFalseGame.answered = true;
         clearInterval(trueFalseGame.timer);
-        
+
         // Disable buttons immediately
         btnTrue.disabled = true;
         btnFalse.disabled = true;
         btnTrue.style.opacity = '0.5';
         btnFalse.style.opacity = '0.5';
-        
+
         const isCorrect = (userAnswer === q.answer);
         if (isCorrect) {
             trueFalseGame.score += 10;
@@ -2005,7 +1990,7 @@ function showTrueFalseQuestion() {
         }
         nextBtn.disabled = false;
     }
-    
+
     nextBtn.onclick = () => {
         if (!trueFalseGame.answered) {
             showTFFeedback("Jawab dulu ya!", false);
@@ -2034,12 +2019,12 @@ function showTFFeedback(msg, isCorrect) {
 function showTrueFalseResult() {
     // Tambahkan skor ke global score
     updateGlobalScore(trueFalseGame.score);
-    
+
     let resultMessage = "";
     if (trueFalseGame.score >= 80) resultMessage = "🎉 Kamu Hebat!";
     else if (trueFalseGame.score >= 60) resultMessage = "👍 Sudah bagus!";
     else resultMessage = "🔁 Coba lagi ya!";
-    
+
     const html = `
         <div class="truefalse-game" style="text-align:center;">
             <h2>🏆 Hasil True or False 🏆</h2>
@@ -2073,18 +2058,18 @@ soundEffects.klikMenu.addEventListener('error', (e) => {
 // Main fungsi untuk memutar suara
 function playSound(soundName) {
     console.log('playSound dipanggil untuk:', soundName); // <-- TAMBAHKAN INI
-    
+
     if (!suaraAktif) {
         console.log('Suara tidak aktif');
         return;
     }
-    
+
     const sound = soundEffects[soundName];
     if (!sound) {
         console.log('Suara tidak ditemukan:', soundName);
         return;
     }
-    
+
     console.log('Memutar suara:', soundName);
     sound.pause();
     sound.currentTime = 0;
@@ -2110,7 +2095,7 @@ function playBacksound() {
         backsound = document.getElementById('backsound');
         if (!backsound) return;
     }
-    
+
     if (!isBacksoundPlaying && suaraAktif) {
         backsound.play()
             .then(() => {
@@ -2136,9 +2121,9 @@ function toggleBacksound() {
         backsound = document.getElementById('backsound');
         if (!backsound) return;
     }
-    
+
     const icon = document.getElementById('audio-icon');
-    
+
     if (isBacksoundPlaying) {
         backsound.pause();
         icon.innerText = '🔇';
@@ -2157,7 +2142,7 @@ function toggleBacksound() {
 function toggleAudio() {
     suaraAktif = !suaraAktif;
     const audioIcon = document.getElementById('audio-icon');
-    
+
     if (suaraAktif) {
         audioIcon.innerText = '🔊';
         // Resume backsound if it was playing
@@ -2174,7 +2159,7 @@ function toggleAudio() {
         if (backsound) backsound.pause();
         if (gameMusic) gameMusic.pause();
     }
-    
+
     console.log('Audio toggled:', suaraAktif ? 'ON' : 'OFF');
 }
 
@@ -2219,12 +2204,12 @@ function addClickSoundToMenus() {
 const originalAddMessageFunction = window.addMessage;
 
 // Override fungsi addMessage untuk opening chat
-window.addMessage = function(speaker, text) {
+window.addMessage = function (speaker, text) {
     // Panggil fungsi asli
     if (originalAddMessageFunction) {
         originalAddMessageFunction(speaker, text);
     }
-    
+
     // Putar notif hanya jika speaker = ai
     if (speaker === 'ai') {
         playSound('notifAi');
@@ -2237,12 +2222,12 @@ window.addMessage = function(speaker, text) {
 const originalStartTransition = window.startTransition;
 
 // Override startTransition untuk memulai backsound
-window.startTransition = function() {
+window.startTransition = function () {
     // Panggil fungsi asli
     if (originalStartTransition) {
         originalStartTransition();
     }
-    
+
     // Mulai backsound setelah transisi ke menu utama
     setTimeout(() => {
         playBacksound();
@@ -2252,9 +2237,9 @@ window.startTransition = function() {
 // ========== INISIALISASI ==========
 
 // Panggil saat halaman dimuat
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     initBacksound();
-    
+
     // Tunggu DOM siap
     setTimeout(() => {
         addClickSoundToMenus();
@@ -2263,15 +2248,15 @@ window.addEventListener('load', function() {
 
 // Override showPopup untuk menambah suara klik saat buka popup
 const originalShowPopupFunction = window.showPopup;
-window.showPopup = function(type) {
+window.showPopup = function (type) {
     // Suara klik saat membuka popup
     playSound('click');
-    
+
     // Panggil fungsi asli
     if (originalShowPopupFunction) {
         originalShowPopupFunction(type);
     }
-    
+
     // Tunggu popup terbuka, lalu tambahkan event listener ke elemen di dalamnya
     setTimeout(() => {
         const popupContent = document.getElementById('popup-content');
@@ -2300,13 +2285,13 @@ window.stopBacksound = stopBacksound;
 // Main fungsi untuk memutar suara (dengan pengecekan)
 function playSound(soundName) {
     if (!suaraAktif) return; // Jika suara dimatikan secara global
-    
+
     const sound = soundEffects[soundName];
     if (!sound) {
         console.log('Suara tidak ditemukan:', soundName);
         return;
     }
-    
+
     // Reset dan putar ulang
     sound.pause();
     sound.currentTime = 0;
@@ -2321,9 +2306,9 @@ function toggleBacksound() {
         backsound = document.getElementById('backsound');
         if (!backsound) return;
     }
-    
+
     const icon = document.getElementById('audio-icon');
-    
+
     if (isBacksoundPlaying) {
         backsound.pause();
         icon.innerText = '🔇';
@@ -2345,7 +2330,7 @@ function toggleBacksound() {
 function toggleSuara() {
     suaraAktif = !suaraAktif;
     console.log('Suara', suaraAktif ? 'diaktifkan' : 'dimatikan');
-    
+
     // Update ikon atau tampilkan pesan
     if (!suaraAktif && isBacksoundPlaying) {
         toggleBacksound(); // Matikan backsound juga
@@ -2356,10 +2341,10 @@ function toggleSuara() {
 
 // Override fungsi addMessage yang sudah ada
 const originalAddMessage = addMessage;
-addMessage = function(speaker, text) {
+addMessage = function (speaker, text) {
     // Panggil fungsi asli
     originalAddMessage(speaker, text);
-    
+
     // Tambah suara notif jika AI
     if (speaker === 'ai') {
         playSound('notifAi');
@@ -2377,7 +2362,7 @@ function addClickSoundToMenus() {
             playSound('click');
         });
     });
-    
+
     // Semua tombol
     const buttons = document.querySelectorAll('button');
     buttons.forEach(btn => {
@@ -2391,10 +2376,10 @@ function addClickSoundToMenus() {
 
 // Override fungsi tampilkanPesanAmilin
 const originalTampilkanPesanAmilin = tampilkanPesanAmilin;
-tampilkanPesanAmilin = function(teks) {
+tampilkanPesanAmilin = function (teks) {
     // Panggil fungsi asli
     originalTampilkanPesanAmilin(teks);
-    
+
     // Tambah suara notif Amilin
     playSound('notifAmilin');
 };
@@ -2402,9 +2387,9 @@ tampilkanPesanAmilin = function(teks) {
 // ========== INISIALISASI ==========
 
 // Panggil saat halaman dimuat
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     initBacksound();
-    
+
     // Tunggu sebentar agar DOM siap
     setTimeout(() => {
         addClickSoundToMenus();
@@ -2412,10 +2397,10 @@ window.addEventListener('load', function() {
 });
 
 // Override showPopup untuk menambah suara klik
-window.showPopup = function(type) {
+window.showPopup = function (type) {
     // Suara klik saat membuka popup
     playSound('click');
-    
+
     // Panggil fungsi asli
     if (originalShowPopupFunction) {
         originalShowPopupFunction(type);
@@ -2431,21 +2416,21 @@ window.playSound = playSound;
 function mulaiAmilin() {
     const messagesContainer = document.getElementById('chat-ai-messages');
     if (!messagesContainer) return;
-    
+
     messagesContainer.innerHTML = '';
     amilinMessageIndex = 0;
-    
+
     // Tampilkan pesan pertama
     setTimeout(() => {
         if (amilinMessageIndex < amilinMessages.length) {
             tampilkanPesanAmilin(amilinMessages[amilinMessageIndex]);
             amilinMessageIndex++;
-            
+
             setTimeout(() => {
                 if (amilinMessageIndex < amilinMessages.length) {
                     tampilkanPesanAmilin(amilinMessages[amilinMessageIndex]);
                     amilinMessageIndex++;
-                    
+
                     setTimeout(() => {
                         if (amilinMessageIndex < amilinMessages.length) {
                             tampilkanPesanAmilin(amilinMessages[amilinMessageIndex]);
@@ -2457,11 +2442,11 @@ function mulaiAmilin() {
         }
     }, 500);
 }
-    
+
 // Database jawaban lokal (cadangan jika backend offline)
 function cariJawabanLokal(pertanyaan) {
     const q = pertanyaan.toLowerCase();
-    
+
     if (q.includes('fitrah') || q.includes('ramadhan') || q.includes('lebaran') || q.includes('beras')) {
         return `🍚 Zakat fitrah adalah 2,5 kg beras per jiwa. Contoh: keluarga 4 orang = 10 kg beras (≈ Rp 150.000).`;
     }
@@ -2486,7 +2471,7 @@ function cariJawabanLokal(pertanyaan) {
     if (q.includes('tabungan') || q.includes('uang') || q.includes('bank') || q.includes('rekening')) {
         return `💰 Tabungan wajib dizakati jika mencapai nisab (setara 85 gram emas) dan haul 1 tahun. Kadar zakat 2,5%.`;
     }
-    
+
     return `Maaf, Amilin belum memiliki jawaban untuk pertanyaan itu. Coba tanyakan dengan kata kunci lain! 😊`;
 }
 
@@ -2495,26 +2480,26 @@ function cariJawabanLokal(pertanyaan) {
 // Override showPopup untuk memulai Amilin saat menu QA dibuka
 const originalShowPopup = window.showPopup;
 
-window.showPopup = function(type) {
+window.showPopup = function (type) {
     // Panggil fungsi asli terlebih dahulu
     originalShowPopup(type);
-    
+
     // Jika menu QA, setup Amilin
     if (type === 'qa') {
         setTimeout(() => {
             mulaiAmilin();
-            
+
             // ===== SETUP ELEMENT AMILIN =====
             const kirimBtn = document.getElementById('btn-kirim-ai');
             const inputField = document.getElementById('ai-pertanyaan');
-            
+
             console.log('🔍 CEK ELEMENT DI AMILIN:');
             console.log('   - Tombol kirim (btn-kirim-ai):', kirimBtn);
             console.log('   - Input field (ai-pertanyaan):', inputField);
-            
+
             // Setup tombol kirim
             if (kirimBtn) {
-                kirimBtn.onclick = function(e) {
+                kirimBtn.onclick = function (e) {
                     e.preventDefault();
                     console.log('👆 Tombol diklik!');
                     kirimPertanyaan();
@@ -2523,10 +2508,10 @@ window.showPopup = function(type) {
             } else {
                 console.error('❌ ERROR: Tombol tidak ditemukan! Periksa ID di HTML');
             }
-            
+
             // Setup input field (enter)
             if (inputField) {
-                inputField.onkeypress = function(e) {
+                inputField.onkeypress = function (e) {
                     if (e.key === 'Enter') {
                         e.preventDefault();
                         console.log('⌨️ Enter ditekan!');
@@ -2537,28 +2522,28 @@ window.showPopup = function(type) {
             } else {
                 console.error('❌ ERROR: Input tidak ditemukan! Periksa ID di HTML');
             }
-            
+
             // Setup pertanyaan populer
             const fitrahBtn = document.getElementById('q-fitrah');
             if (fitrahBtn) {
                 fitrahBtn.onclick = () => tanyaAmilin('cara hitung zakat fitrah');
             }
-            
+
             const emasBtn = document.getElementById('q-emas');
             if (emasBtn) {
                 emasBtn.onclick = () => tanyaAmilin('nisab emas berapa gram');
             }
-            
+
             const maalBtn = document.getElementById('q-maal');
             if (maalBtn) {
                 maalBtn.onclick = () => tanyaAmilin('zakat maal');
             }
-            
+
             const syaratBtn = document.getElementById('q-syarat');
             if (syaratBtn) {
                 syaratBtn.onclick = () => tanyaAmilin('syarat wajib zakat');
             }
-            
+
         }, 300);
     }
 };
@@ -2578,7 +2563,7 @@ function aktifkanSuara() {
     suaraAktif = !suaraAktif;
     const btn = event.currentTarget;
     btn.innerHTML = suaraAktif ? '🔊' : '🔇';
-    
+
     // Beri feedback
     if (suaraAktif) {
         amilinBicara("Suara diaktifkan");
@@ -2588,47 +2573,47 @@ function aktifkanSuara() {
 // Fungsi untuk membuat Amilin berbicara
 function amilinBicara(teks) {
     if (!suaraAktif) return;
-    
+
     // Hentikan suara yang sedang berlangsung
     if (synth.speaking) {
         synth.cancel();
     }
-    
+
     const utterance = new SpeechSynthesisUtterance(teks);
-    
+
     // Atur suara (cari suara Indonesia jika ada)
     const voices = synth.getVoices();
     const suaraIndonesia = voices.find(voice => voice.lang.includes('id'));
-    
+
     if (suaraIndonesia) {
         utterance.voice = suaraIndonesia;
     }
-    
+
     utterance.lang = 'id-ID';
     utterance.rate = 0.9; // Kecepatan bicara
     utterance.pitch = 1.1; // Nada suara
-    
+
     synth.speak(utterance);
 }
 
 // Fungsi untuk menampilkan pesan Amilin
 function tampilkanPesanAmilin(teks) {
     console.log('Menampilkan pesan Amilin:', teks);
-    
+
     const container = document.getElementById('chat-ai-messages');
     if (!container) {
         console.error('Container chat-ai-messages tidak ditemukan!');
         return;
     }
-    
+
     const messageDiv = document.createElement('div');
     messageDiv.className = 'chat-message ai';
     messageDiv.style.marginBottom = '15px';
-    
+
     const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ':' + 
-                    now.getMinutes().toString().padStart(2, '0');
-    
+    const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+        now.getMinutes().toString().padStart(2, '0');
+
     messageDiv.innerHTML = `
         <div class="message-avatar" style="background: var(--hijau-tua);">🧕</div>
         <div class="message-bubble" style="background: white; border: 2px solid var(--hijau-tua);">
@@ -2637,9 +2622,9 @@ function tampilkanPesanAmilin(teks) {
             <div class="message-time" style="margin-top: 5px;">${timeStr}</div>
         </div>
     `;
-    
+
     container.appendChild(messageDiv);
-    
+
     // Scroll ke bawah
     const chatArea = document.getElementById('chat-ai-area');
     if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
@@ -2658,8 +2643,8 @@ function tampilkanPesanUser(teks) {
     messageDiv.style.transition = 'all 0.5s ease';
 
     const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ':' + 
-                    now.getMinutes().toString().padStart(2, '0');
+    const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+        now.getMinutes().toString().padStart(2, '0');
 
     messageDiv.innerHTML = `
         <div class="message-bubble" style="background: var(--hijau-tua); color: white;">
@@ -2756,7 +2741,7 @@ function amilinTanya(pertanyaan) {
 // Database jawaban Amilin
 function cariJawabanAmilin(pertanyaan) {
     const q = pertanyaan.toLowerCase();
-    
+
     // Zakat Fitrah
     if (q.includes('fitrah') || q.includes('fitri') || q.includes('ramadhan') || q.includes('beras') || q.includes('lebaran')) {
         return `Zakat fitrah adalah zakat wajib yang dikeluarkan setiap Muslim pada bulan Ramadan sebagai penyucian diri setelah berpuasa. Wajib bagi setiap jiwa (anak & dewasa yang mampu). Waktu pembayaran dimulai sejak awal Ramadan dan paling utama sebelum salat Idulfitri. Besarnya 1 sha’ (sekitar 2,5–3 kg makanan pokok seperti beras). Diberikan kepada fakir dan miskin, bisa langsung atau melalui amil zakat.\n\nNiat:\nنَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ نَفْسِي فَرْضًا لِلَّهِ تَعَالَى\nNawaitu an ukhrija zakātal-fiṭri ‘an nafsī fardhan lillāhi ta‘ālā\nArtinya: Saya niat mengeluarkan zakat fitrah untuk diri saya karena Allah Ta‘ala.`;
@@ -2791,7 +2776,7 @@ function cariJawabanAmilin(pertanyaan) {
     if (q.includes('rikaz') || q.includes('harta karun') || q.includes('barang tambang') || q.includes('temuan')) {
         return `Zakat rikaz adalah zakat atas harta temuan (harta karun) yang ditemukan dan tidak diketahui pemiliknya. Tidak memerlukan nisab/haul. Saat ditemukan, langsung dikeluarkan zakat 20% (1/5), sisanya menjadi milik penemu.\n\nNiat:\nنَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الرِّكَازِ فَرْضًا لِلَّهِ تَعَالَى\nNawaitu an ukhrija zakātar-rikāz fardhan lillāhi ta‘ālā\nArtinya: Saya niat mengeluarkan zakat rikaz karena Allah Ta‘ala.`;
     }
-    
+
     // Syarat Zakat
     if (q.includes('syarat') || q.includes('wajib') || q.includes('ketentuan') || q.includes('kewajiban')) {
         return `Syarat wajib zakat ada 6: 
@@ -2802,7 +2787,7 @@ function cariJawabanAmilin(pertanyaan) {
         5. Mencapai nisab - harta mencapai batas minimal
         6. Mencapai haul (1 tahun) - kecuali zakat pertanian dan rikaz`;
     }
-    
+
     // Penerima Zakat
     if (q.includes('penerima') || q.includes('mustahik') || q.includes('asnaf') || q.includes('fakir') || q.includes('miskin')) {
         return `8 golongan penerima zakat (asnaf) berdasarkan QS. At-Taubah: 60:
@@ -2815,7 +2800,7 @@ function cariJawabanAmilin(pertanyaan) {
         7. Fi sabilillah - pejuang di jalan Allah
         8. Ibnu sabil - musafir kehabisan bekal`;
     }
-    
+
     // Nisab
     if (q.includes('nisab') || q.includes('batas minimal')) {
         return `Nisab adalah batas minimal harta wajib zakat:
@@ -2829,17 +2814,17 @@ function cariJawabanAmilin(pertanyaan) {
         
         Jika harta belum mencapai nisab, maka tidak wajib zakat.`;
     }
-    
+
     // Haul
     if (q.includes('haul') || q.includes('tahun') || q.includes('waktu') || q.includes('masa')) {
         return `Haul adalah batas waktu kepemilikan harta selama 1 tahun hijriyah. Zakat mal seperti emas, tabungan, perniagaan, ternak mensyaratkan haul. Zakat fitrah, pertanian, dan rikaz tidak mensyaratkan haul. Dalil: "Tidak ada kewajiban zakat pada harta sampai genap satu tahun." (HR. Abu Dawud)`;
     }
-    
+
     // Tabungan/Uang
     if (q.includes('tabungan') || q.includes('uang') || q.includes('simpanan') || q.includes('bank') || q.includes('rekening')) {
         return `Tabungan wajib dizakati jika mencapai nisab (setara 85 gram emas) dan telah disimpan 1 tahun. Kadar zakat 2,5%. Contoh: tabungan Rp 100.000.000, jika harga emas Rp 1.000.000/gram, nisab Rp 85.000.000, maka zakatnya Rp 2.500.000.`;
     }
-    
+
     // Contoh kasus
     if (q.includes('contoh') || q.includes('kasus') || q.includes('perhitungan')) {
         return `Berikut contoh perhitungan zakat:
@@ -2854,7 +2839,7 @@ function cariJawabanAmilin(pertanyaan) {
         
         🌾 Zakat Pertanian: 1.000 kg × 5% = 50 kg beras`;
     }
-    
+
     // Default
     return `Maaf, aku belum memiliki jawaban untuk pertanyaan itu. Coba tanyakan dengan kata kunci yang lebih spesifik, seperti:
     
@@ -2892,14 +2877,14 @@ function closePopup() {
     const container = document.getElementById('popup-container');
     const content = document.getElementById('popup-content');
     const title = document.getElementById('popup-title');
-    
+
     if (overlay) {
         overlay.style.display = 'none';
         overlay.style.visibility = 'hidden';
         overlay.className = 'popup-overlay';
         console.log('✅ Popup overlay ditutup');
     }
-    
+
     if (container) {
         container.style.display = 'none';
         container.style.visibility = 'hidden';
@@ -2927,10 +2912,10 @@ function closePopup() {
 function showKalkulator(jenis) {
     const container = document.getElementById('kalkulator-container');
     if (!container) return;
-    
+
     let html = '';
-    
-    switch(jenis) {
+
+    switch (jenis) {
         case 'fitrah':
             html = getKalkulatorFitrah();
             break;
@@ -2953,7 +2938,7 @@ function showKalkulator(jenis) {
             html = getKalkulatorRikaz();
             break;
     }
-    
+
     container.innerHTML = html;
     container.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -2991,15 +2976,15 @@ function getKalkulatorFitrah() {
 function hitungFitrah() {
     const jiwa = document.getElementById('fitrahJiwa')?.value;
     const harga = document.getElementById('fitrahHarga')?.value;
-    
+
     if (!jiwa || !harga) {
         alert('Harap isi semua field');
         return;
     }
-    
+
     const totalBeras = parseFloat(jiwa) * 2.5;
     const totalUang = totalBeras * parseFloat(harga);
-    
+
     document.getElementById('hasilFitrah').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat Fitrah</h4>
@@ -3077,16 +3062,16 @@ function getKalkulatorEmas() {
 function hitungLogam() {
     const berat = document.getElementById('logamBerat')?.value;
     const harga = document.getElementById('logamHarga')?.value;
-    
+
     if (!berat || !harga) {
         alert('Harap isi semua field');
         return;
     }
-    
+
     const beratNum = parseFloat(berat);
     const hargaNum = parseFloat(harga);
     const nisab = jenisLogam === 'emas' ? 85 : 595;
-    
+
     if (beratNum < nisab) {
         document.getElementById('hasilLogam').innerHTML = `
             <div class="hasil-card" style="border-left-color: #E67E22;">
@@ -3095,10 +3080,10 @@ function hitungLogam() {
         `;
         return;
     }
-    
+
     const zakatGram = beratNum * 0.025;
     const zakatRupiah = zakatGram * hargaNum;
-    
+
     document.getElementById('hasilLogam').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat ${jenisLogam === 'emas' ? 'Emas' : 'Perak'}</h4>
@@ -3164,15 +3149,15 @@ function hitungPenghasilan() {
     const pokok = document.getElementById('penghasilanPokok')?.value;
     const tambahan = document.getElementById('penghasilanTambahan')?.value || 0;
     const hargaEmas = document.getElementById('penghasilanEmas')?.value;
-    
+
     if (!pokok || !hargaEmas) {
         alert('Harap isi penghasilan pokok dan harga emas');
         return;
     }
-    
+
     const totalPenghasilan = parseFloat(pokok) + parseFloat(tambahan);
     const nisabBulanan = (85 * parseFloat(hargaEmas)) / 12;
-    
+
     if (totalPenghasilan < nisabBulanan) {
         document.getElementById('hasilPenghasilan').innerHTML = `
             <div class="hasil-card" style="border-left-color: #E67E22;">
@@ -3182,9 +3167,9 @@ function hitungPenghasilan() {
         `;
         return;
     }
-    
+
     const zakat = totalPenghasilan * 0.025;
-    
+
     document.getElementById('hasilPenghasilan').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat Maal(Bulanan)</h4>
@@ -3251,15 +3236,15 @@ function hitungPerniagaan() {
     const hargaEmas = document.getElementById('perniagaanEmas')?.value;
     const aset = document.getElementById('perniagaanAset')?.value;
     const utang = document.getElementById('perniagaanUtang')?.value || 0;
-    
+
     if (!hargaEmas || !aset) {
         alert('Harap isi harga emas dan nilai aset');
         return;
     }
-    
+
     const asetBersih = parseFloat(aset) - parseFloat(utang);
     const nisab = 85 * parseFloat(hargaEmas);
-    
+
     if (asetBersih < nisab) {
         document.getElementById('hasilPerniagaan').innerHTML = `
             <div class="hasil-card" style="border-left-color: #E67E22;">
@@ -3268,9 +3253,9 @@ function hitungPerniagaan() {
         `;
         return;
     }
-    
+
     const zakat = asetBersih * 0.025;
-    
+
     document.getElementById('hasilPerniagaan').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat Perniagaan</h4>
@@ -3304,7 +3289,7 @@ function showTernak(jenis) {
     jenisTernak = jenis;
     const container = document.getElementById('ternakContainer');
     if (!container) return;
-    
+
     if (jenis === 'kambing') container.innerHTML = getFormTernakKambing();
     else if (jenis === 'sapi') container.innerHTML = getFormTernakSapi();
     else if (jenis === 'unta') container.innerHTML = getFormTernakUnta();
@@ -3415,15 +3400,15 @@ function getFormTernakUnta() {
 
 function hitungTernak() {
     const jumlah = document.getElementById('ternakJumlah')?.value;
-    
+
     if (!jumlah) {
         alert('Harap isi jumlah ternak');
         return;
     }
-    
+
     const jml = parseInt(jumlah);
     let hasil = '';
-    
+
     if (jenisTernak === 'kambing') {
         if (jml < 40) hasil = 'Belum mencapai nisab (minimal 40 ekor)';
         else if (jml <= 120) hasil = 'Zakat: 1 ekor kambing umur 2 tahun';
@@ -3464,7 +3449,7 @@ function hitungTernak() {
             hasil = 'Zakat: setiap kelipatan 40: 1 ekor unta umur 2 th, setiap kelipatan 50: 1 ekor unta umur 3 th';
         }
     }
-    
+
     document.getElementById('hasilTernak').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat Ternak</h4>
@@ -3533,23 +3518,23 @@ function hitungPertanian() {
     const jenis = document.getElementById('pertanianJenis')?.value;
     const irigasi = document.getElementById('pertanianIrigasi')?.value;
     const jumlah = document.getElementById('pertanianJumlah')?.value;
-    
+
     if (!jumlah) {
         alert('Harap isi jumlah hasil panen');
         return;
     }
-    
+
     const jml = parseFloat(jumlah);
     let nisab = 0;
-    
-    switch(jenis) {
+
+    switch (jenis) {
         case 'beras': nisab = 815.758; break;
         case 'kacang-hijau': nisab = 780.036; break;
         case 'kacang-tunggak': nisab = 756.697; break;
         case 'padi-gabah': nisab = 1631.516; break;
         case 'padi-kretek': nisab = 1323.132; break;
     }
-    
+
     if (jml < nisab) {
         document.getElementById('hasilPertanian').innerHTML = `
             <div class="hasil-card" style="border-left-color: #E67E22;">
@@ -3558,10 +3543,10 @@ function hitungPertanian() {
         `;
         return;
     }
-    
+
     const kadar = irigasi === 'berbayar' ? 0.05 : 0.10;
     const zakat = jml * kadar;
-    
+
     document.getElementById('hasilPertanian').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat Pertanian</h4>
@@ -3624,14 +3609,14 @@ function getKalkulatorRikaz() {
 
 function hitungRikaz() {
     const nilai = document.getElementById('rikazNilai')?.value;
-    
+
     if (!nilai) {
         alert('Harap isi nilai harta karun');
         return;
     }
-    
+
     const zakat = parseFloat(nilai) * 0.20; // 20%
-    
+
     document.getElementById('hasilRikaz').innerHTML = `
         <div class="hasil-card">
             <h4 style="color: var(--hijau-tua); margin-bottom: 10px;">📊 Hasil Zakat Rikaz</h4>
@@ -3666,12 +3651,12 @@ function restartAudioZakat() {
 }
 
 // Cek status audio saat halaman dimuat
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     // Cek apakah audio ada
     setTimeout(() => {
         const audio = document.getElementById('audio-penerima-zakat');
         if (audio) {
-            audio.addEventListener('error', function() {
+            audio.addEventListener('error', function () {
                 const status = document.getElementById('audio-status');
                 if (status) {
                     status.style.display = 'block';
@@ -3696,7 +3681,7 @@ function showBiodataPopup() {
         updateHeaderDisplay();
         return;
     }
-    
+
     // Biodata belum ada, tampilkan modal
     const modal = document.getElementById('biodata-modal');
     if (modal) modal.style.display = 'block';
@@ -3726,7 +3711,7 @@ function showResetButton() {
         resetBtn.style.zIndex = '9999';
         resetBtn.style.padding = '8px 15px';
         resetBtn.style.borderRadius = '25px';
-        resetBtn.onclick = function() {
+        resetBtn.onclick = function () {
             if (confirm('Yakin ingin menghapus data? Aplikasi akan memulai ulang.')) {
                 localStorage.removeItem('sultan_biodata');
                 location.reload(); // reload untuk memulai ulang proses biodata
@@ -3750,45 +3735,45 @@ function showMap() {
     }
 }
 // ========== INISIALISASI ==========
-window.onload = function() {
+window.onload = function () {
     console.log('🚀 Aplikasi Sultan Nyasar dimulai');
-    
+
     // Reset chat
     chatIndex = 0;
-    
+
     // Bersihkan chat messages
     const chatMessages = document.getElementById('chat-messages');
     if (chatMessages) {
         chatMessages.innerHTML = '';
     }
-    
+
     // Reset progress bar
     const progressBar = document.getElementById('chat-progress-bar');
     if (progressBar) {
         progressBar.style.width = '0%';
     }
-    
+
     // ===== PASANG EVENT LISTENER KE TOMBOL CHAT =====
     const nextBtn = document.getElementById('next-chat-btn');
     console.log('🔍 Tombol chat:', nextBtn);
-    
+
     if (nextBtn) {
         // Hapus semua event listener lama
         nextBtn.onclick = null;
-        
+
         // Pasang event listener baru
-        nextBtn.onclick = function(e) {
+        nextBtn.onclick = function (e) {
             e.preventDefault();
             console.log('👆 Tombol chat diklik!');
             nextChat();
             return false;
         };
-        
+
         console.log('✅ Event listener tombol chat terpasang');
     } else {
         console.error('❌ Tombol dengan ID "next-chat-btn" tidak ditemukan!');
     }
-    
+
     // Mulai chat pertama setelah 1 detik
     setTimeout(() => {
         console.log('⏳ Memulai chat pertama...');
@@ -4106,7 +4091,7 @@ function renderGameQuestion() {
 
         // Pasang event listener drag & drop
         attachDragDropListeners();
-    } 
+    }
     else if (gameState.mode === 'truefalse') {
         console.log('🎯 Rendering True/False, question:', q);
         target.innerHTML = `
@@ -4130,18 +4115,18 @@ function renderGameQuestion() {
         setTimeout(() => {
             const trueBtn = document.getElementById('tf-true-btn');
             const falseBtn = document.getElementById('tf-false-btn');
-            
+
             if (trueBtn) {
                 trueBtn.onclick = null;
-                trueBtn.onclick = function() { pickTrueFalse(true); };
+                trueBtn.onclick = function () { pickTrueFalse(true); };
                 console.log('✅ Event listener untuk tombol Benar terpasang');
             } else {
                 console.error('❌ Tombol Benar tidak ditemukan');
             }
-            
+
             if (falseBtn) {
                 falseBtn.onclick = null;
-                falseBtn.onclick = function() { pickTrueFalse(false); };
+                falseBtn.onclick = function () { pickTrueFalse(false); };
                 console.log('✅ Event listener untuk tombol Salah terpasang');
             } else {
                 console.error('❌ Tombol Salah tidak ditemukan');
@@ -4243,7 +4228,7 @@ function handleDrop(e) {
     }
 
     // Tentukan zona tujuan (yes atau no)
-      const targetZone = this.querySelector('.dropped-items');
+    const targetZone = this.querySelector('.dropped-items');
     const newItem = draggedItem.cloneNode(true);
     newItem.draggable = false;
     newItem.classList.remove('dragging');
@@ -4252,7 +4237,7 @@ function handleDrop(e) {
 
     const category = this.getAttribute('data-zone');
     const isCorrect = (category === 'yes' && newItem.getAttribute('data-correct') === 'true') ||
-                      (category === 'no' && newItem.getAttribute('data-correct') === 'false');
+        (category === 'no' && newItem.getAttribute('data-correct') === 'false');
 
     if (!isCorrect) {
         showDragFeedback("Item ini tidak sesuai kategori! Coba seret ke tempat lain. 😊", false);
@@ -4293,36 +4278,36 @@ function gameNextQuestion() {
     if (gameState.mode === 'dragdrop') {
         // Evaluasi jawaban drag-drop
         const q = gameState.questions[gameState.current];
-        
+
         // Hitung item yang benar
         const yesZone = document.getElementById('yes-zone-items');
         const noZone = document.getElementById('no-zone-items');
-        
+
         const itemsInYes = yesZone ? Array.from(yesZone.querySelectorAll('.drag-item')).map(el => el.getAttribute('data-item')) : [];
         const itemsInNo = noZone ? Array.from(noZone.querySelectorAll('.drag-item')).map(el => el.getAttribute('data-item')) : [];
-        
+
         // Validasi jawaban
         let correctCount = 0;
-        
+
         // Check items di "YES" zone
         itemsInYes.forEach(item => {
             if (q.correct.includes(item)) {
                 correctCount++;
             }
         });
-        
+
         // Check items di "NO" zone
         itemsInNo.forEach(item => {
             if (q.wrong.includes(item)) {
                 correctCount++;
             }
         });
-        
+
         const totalExpected = q.correct.length + q.wrong.length;
         const scoreThis = (correctCount === totalExpected && itemsInYes.length === q.correct.length) ? 20 : 0;
-        
+
         gameState.perQuestion[gameState.current] = scoreThis;
-        gameState.score = gameState.perQuestion.reduce((a,b) => a + (b||0), 0);
+        gameState.score = gameState.perQuestion.reduce((a, b) => a + (b || 0), 0);
         updateScoreDisplay();
 
         if (gameState.current + 1 < gameState.questions.length) {
@@ -4331,7 +4316,7 @@ function gameNextQuestion() {
         } else {
             endGame();
         }
-    } 
+    }
     else if (gameState.mode === 'truefalse') {
         // Pastikan sudah dijawab
         if (!gameState.answered[gameState.current]) {
@@ -4447,7 +4432,7 @@ function showConfetti() {
         piece.style.left = `${Math.random() * 100}%`;
         piece.style.top = '-10%';
         piece.style.opacity = 0.8;
-        piece.style.transform = `rotate(${Math.random()*360}deg)`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
         piece.style.transition = 'all 1.2s ease-out';
         confetti.appendChild(piece);
         setTimeout(() => {
