@@ -1122,7 +1122,7 @@ if (type === 'penerima') {
                     <!-- Identitas -->
                     <div style="flex: 1;">
                         <h4 style="color: var(--emas); font-size: 20px; margin-bottom: 5px;">Nurmila</h4>
-                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2406262</p>
+                        <p style="font-size: 18px; font-weight: bold; color: var(--hijau-tua); margin-bottom: 5px;">NIM: 2406843</p>
                     </div>
                 </div>
             </div>
